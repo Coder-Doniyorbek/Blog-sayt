@@ -279,7 +279,7 @@ ul{list-style:none}
 
       <div class="nav-actions">
         <button class="nav-search-btn" title="Qidirish (Ctrl+K)">🔍</button>
-        <button class="nav-cta">✉️ Bog'lanish</button>
+        <button class="nav-cta" onclick="document.querySelector('.footer').scrollIntoView({behavior:'smooth'})">✉️ Bog'lanish</button>
       </div>
 
       <button class="nav-mobile-toggle" aria-label="Menu">
@@ -323,12 +323,8 @@ ul{list-style:none}
 
         <div class="hero-stats">
           <div class="hero-stat">
-            <div class="stat-number" data-count="50" data-suffix="+">0+</div>
+            <div class="stat-number" id="stat-posts" data-count="9">9</div>
             <div class="stat-label">Maqolalar</div>
-          </div>
-          <div class="hero-stat">
-            <div class="stat-number" data-count="25" data-suffix="K+">0K+</div>
-            <div class="stat-label">O'quvchilar</div>
           </div>
           <div class="hero-stat">
             <div class="stat-number" data-count="30" data-suffix="+">0+</div>
@@ -618,10 +614,11 @@ ul{list-style:none}
             Kod yozish — bu san'at. 🎯
           </p>
           <div class="footer-social">
-            <a href="#" title="GitHub">🐙</a>
-            <a href="#" title="Telegram">✈️</a>
-            <a href="#" title="LinkedIn">💼</a>
-            <a href="#" title="YouTube">🎬</a>
+            <a href="https://github.com/Coder-Doniyorbek" title="GitHub" target="_blank" rel="noopener">🐙</a>
+            <a href="https://t.me/doniyorbek_coder" title="Telegram" target="_blank" rel="noopener">✈️</a>
+            <a href="https://www.linkedin.com/in/doniyorbek-normurodov-694a16376" title="LinkedIn" target="_blank" rel="noopener">💼</a>
+            <a href="https://instagram.com/_dasturchilife_/" title="Instagram" target="_blank" rel="noopener">📸</a>
+            <a href="https://doniyorbek-coder.uz" title="Portfolio" target="_blank" rel="noopener">🌐</a>
           </div>
         </div>
 
@@ -636,19 +633,20 @@ ul{list-style:none}
 
         <div class="footer-column">
           <h4>Kategoriyalar</h4>
-          <a href="#">Python</a>
-          <a href="#">Telegram Bot</a>
-          <a href="#">LMS Platform</a>
-          <a href="#">DevOps</a>
-          <a href="#">Security</a>
+          <a href="#blog" data-category-link="Python">Python</a>
+          <a href="#blog" data-category-link="Telegram">Telegram Bot</a>
+          <a href="#blog" data-category-link="LMS">LMS Platform</a>
+          <a href="#blog" data-category-link="DevOps">DevOps</a>
+          <a href="#blog" data-category-link="Security">Security</a>
         </div>
 
         <div class="footer-column">
           <h4>Bog'lanish</h4>
-          <a href="#">📧 doniyorbek@dev.uz</a>
-          <a href="#">✈️ @doniyorbek_dev</a>
-          <a href="#">🐙 github.com/doniyorbek</a>
-          <a href="#">📍 O'zbekiston</a>
+          <a href="mailto:coderdoniyorbek@gmail.com">📧 coderdoniyorbek@gmail.com</a>
+          <a href="https://t.me/doniyorbek_coder" target="_blank" rel="noopener">✈️ @doniyorbek_coder</a>
+          <a href="https://github.com/Coder-Doniyorbek" target="_blank" rel="noopener">🐙 github.com/Coder-Doniyorbek</a>
+          <a href="https://doniyorbek-coder.uz" target="_blank" rel="noopener">🌐 doniyorbek-coder.uz</a>
+          <span style="color:var(--text-muted);font-size:14px">📍 O'zbekiston</span>
         </div>
       </div>
 
@@ -791,12 +789,12 @@ function initTypingEffect(){const element=document.getElementById('typing-text')
 function initScrollAnimations(){const elements=document.querySelectorAll('.animate-on-scroll');const observer=new IntersectionObserver((entries)=>{entries.forEach((entry,index)=>{if(entry.isIntersecting){setTimeout(()=>{entry.target.classList.add('animated')},index*100);observer.unobserve(entry.target)}})},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});elements.forEach(el=>observer.observe(el))}
 function initBlogCards(){const grid=document.querySelector('.blog-grid');const featuredContainer=document.querySelector('.featured-post-container');if(!grid)return;const featured=blogPosts.find(p=>p.featured);if(featured&&featuredContainer){featuredContainer.innerHTML=`<div class="featured-post" onclick="openPost(${featured.id})"><div class="featured-post-image"><img src="${featured.image}" alt="${featured.title}" loading="lazy"><span class="featured-label">⭐ Tavsiya etilgan</span></div><div class="featured-post-content"><span class="featured-post-category">${featured.category}</span><h2 class="featured-post-title">${featured.title}</h2><p class="featured-post-excerpt">${featured.excerpt}</p><div class="featured-post-meta"><span>📅 ${formatDate(featured.date)}</span><span>⏱ ${featured.readTime}</span><span>👁 ${featured.views.toLocaleString()}</span></div></div></div>`}renderBlogCards(blogPosts)}
 function renderBlogCards(posts){const grid=document.querySelector('.blog-grid');if(!grid)return;grid.innerHTML=posts.map((post,i)=>`<div class="blog-card" data-category="${post.category}" style="transition-delay:${i*0.1}s" onclick="openPost(${post.id})"><div class="blog-card-image"><img src="${post.image}" alt="${post.title}" loading="lazy"><span class="blog-card-category">${post.category}</span></div><div class="blog-card-body"><div class="blog-card-meta"><span>📅 ${formatDate(post.date)}</span><span>⏱ ${post.readTime}</span></div><h3 class="blog-card-title">${post.title}</h3><p class="blog-card-excerpt">${post.excerpt}</p><div class="blog-card-footer"><div class="blog-card-author"><div style="width:32px;height:32px;background:var(--gradient-1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;">D</div><span class="blog-card-author-name">Doniyorbek</span></div><span class="blog-card-read-more">O'qish →</span></div></div></div>`).join('');setTimeout(()=>{document.querySelectorAll('.blog-card').forEach((card,i)=>{setTimeout(()=>card.classList.add('visible'),i*100)})},200)}
-function initBlogFilters(){const buttons=document.querySelectorAll('.filter-btn');buttons.forEach(btn=>{btn.addEventListener('click',()=>{buttons.forEach(b=>b.classList.remove('active'));btn.classList.add('active');const filter=btn.dataset.filter;const filtered=filter==='all'?blogPosts:blogPosts.filter(p=>p.category===filter);renderBlogCards(filtered)})})}
+function initBlogFilters(){document.querySelectorAll('[data-category-link]').forEach(link=>{link.addEventListener('click',()=>{document.querySelector(`.filter-btn[data-filter="${link.dataset.categoryLink}"]`)?.click()})});const buttons=document.querySelectorAll('.filter-btn');buttons.forEach(btn=>{btn.addEventListener('click',()=>{buttons.forEach(b=>b.classList.remove('active'));btn.classList.add('active');const filter=btn.dataset.filter;const filtered=filter==='all'?blogPosts:blogPosts.filter(p=>p.category===filter);renderBlogCards(filtered)})})}
 function openPost(id){const post=blogPosts.find(p=>p.id===id);if(!post)return;const modal=document.getElementById('post-modal');const content=modal.querySelector('.post-modal-content');content.innerHTML=`<div class="post-modal-header"><img src="${post.image}" alt="${post.title}"><button class="post-modal-close" onclick="closePost()">✕</button></div><div class="post-modal-body"><span class="post-category">${post.category}</span><h1>${post.title}</h1><div class="post-modal-meta"><span>📅 ${formatDate(post.date)}</span><span>⏱ ${post.readTime}</span><span>👁 ${post.views.toLocaleString()} ko'rilgan</span></div><div class="post-modal-text">${post.content}</div></div>`;modal.classList.add('active');document.body.style.overflow='hidden'}
 function closePost(){const modal=document.getElementById('post-modal');modal.classList.remove('active');document.body.style.overflow=''}
 function initSearchModal(){const searchBtn=document.querySelector('.nav-search-btn');const modal=document.getElementById('search-modal');const input=modal?.querySelector('input');if(searchBtn&&modal){searchBtn.addEventListener('click',()=>{modal.classList.add('active');setTimeout(()=>input?.focus(),300)});modal.addEventListener('click',(e)=>{if(e.target===modal){modal.classList.remove('active')}});document.addEventListener('keydown',(e)=>{if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();modal.classList.toggle('active');if(modal.classList.contains('active')){setTimeout(()=>input?.focus(),300)}}if(e.key==='Escape'){modal.classList.remove('active');closePost()}})}if(input){input.addEventListener('input',(e)=>{const query=e.target.value.toLowerCase();const resultsContainer=modal.querySelector('.search-results');if(query.length<2){resultsContainer.innerHTML='<div class="search-empty">Qidiruv uchun kamida 2 ta harf kiriting...</div>';return}const results=blogPosts.filter(post=>post.title.toLowerCase().includes(query)||post.excerpt.toLowerCase().includes(query)||post.category.toLowerCase().includes(query));if(results.length===0){resultsContainer.innerHTML='<div class="search-empty">Hech narsa topilmadi 😔</div>';return}resultsContainer.innerHTML=results.map(post=>`<div class="search-result-item" onclick="openPost(${post.id});document.getElementById('search-modal').classList.remove('active');"><span class="search-result-icon">📝</span><div class="search-result-info"><h4>${post.title}</h4><p>${post.category} · ${post.readTime}</p></div></div>`).join('')})}}
 function initBackToTop(){const btn=document.querySelector('.back-to-top');if(!btn)return;window.addEventListener('scroll',()=>{btn.classList.toggle('visible',window.scrollY>500)});btn.addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'})})}
-function initCounterAnimation(){const counters=document.querySelectorAll('[data-count]');const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){const target=parseInt(entry.target.dataset.count);animateCounter(entry.target,target);observer.unobserve(entry.target)}})},{threshold:0.5});counters.forEach(counter=>observer.observe(counter))}
+function initCounterAnimation(){const postsStat=document.getElementById('stat-posts');if(postsStat){postsStat.dataset.count=blogPosts.length;postsStat.textContent=blogPosts.length}const counters=document.querySelectorAll('[data-count]');const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){const target=parseInt(entry.target.dataset.count);animateCounter(entry.target,target);observer.unobserve(entry.target)}})},{threshold:0.5});counters.forEach(counter=>observer.observe(counter))}
 function animateCounter(element,target){let current=0;const increment=target/60;const suffix=element.dataset.suffix||'';function update(){current+=increment;if(current>=target){element.textContent=target+suffix;return}element.textContent=Math.floor(current)+suffix;requestAnimationFrame(update)}update()}
 function initNewsletterForm(){const form=document.querySelector('.newsletter-form');if(!form)return;form.addEventListener('submit',(e)=>{e.preventDefault();const input=form.querySelector('input');const btn=form.querySelector('button');if(!input.value.includes('@')){input.style.borderColor='var(--danger)';setTimeout(()=>input.style.borderColor='',2000);return}btn.textContent='✓ Yuborildi!';btn.style.background='var(--success)';input.value='';setTimeout(()=>{btn.textContent="Obuna bo'lish";btn.style.background=''},3000)})}
 function formatDate(dateStr){const months=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];const date=new Date(dateStr);return `${date.getDate()} ${months[date.getMonth()]}, ${date.getFullYear()}`}
